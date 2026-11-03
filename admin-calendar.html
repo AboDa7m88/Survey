@@ -15,30 +15,65 @@
       var root = document.documentElement;
       var KEY = "wz_sidebar_collapsed";
       var MOBILE = 950;
-      var DRAWER = 768;   // below this the sidebar is a drawer, never a rail
-      function prefersCollapsed() { return localStorage.getItem(KEY) === "1"; }
-      function apply() { root.classList.toggle("sidebar-collapsed", window.innerWidth > DRAWER && (window.innerWidth <= MOBILE || prefersCollapsed())); }
+      var DRAWER = 768;
+
+      function prefersCollapsed() {
+        return localStorage.getItem(KEY) === "1";
+      }
+
+      function apply() {
+        root.classList.toggle(
+          "sidebar-collapsed",
+          window.innerWidth > DRAWER &&
+          (window.innerWidth <= MOBILE || prefersCollapsed())
+        );
+      }
+
       window.toggleSidebar = function () {
-        if (window.innerWidth <= MOBILE) return; // forced collapsed, nothing to toggle
+        if (window.innerWidth <= MOBILE) return;
         localStorage.setItem(KEY, prefersCollapsed() ? "0" : "1");
         apply();
       };
+
       apply();
       window.addEventListener("resize", apply);
     })();
 
-    // Sidebar account card -> popup. Admins have no editable profile record, so this
-    // is identity + logout only; system config lives on settings.html.
-    function openAccount() { document.getElementById("acctModal").classList.add("show"); }
-    function closeAccount() { document.getElementById("acctModal").classList.remove("show"); }
+    // Sidebar account card -> popup.
+    function openAccount() {
+      document.getElementById("acctModal").classList.add("show");
+    }
+
+    function closeAccount() {
+      document.getElementById("acctModal").classList.remove("show");
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
       var a = {};
-      try { a = JSON.parse(localStorage.getItem("admin_user") || "{}"); } catch (e) { }
+
+      try {
+        a = JSON.parse(localStorage.getItem("admin_user") || "{}");
+      } catch (e) { }
+
       var name = a.name || "Admin";
-      var label = ({ owner: "Owner", super_admin: "Super Admin", account_manager: "Account Manager", seo_admin: "Admin" })[a.role] || "";
+
+      var label = ({
+        owner: "Owner",
+        super_admin: "Super Admin",
+        account_manager: "Account Manager",
+        seo_admin: "Admin"
+      })[a.role] || "";
+
       var initial = name.charAt(0).toUpperCase();
-      function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
-      set("adminName", name); set("adminRole", label); set("adminAvatar", initial);
+
+      function set(id, v) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = v;
+      }
+
+      set("adminName", name);
+      set("adminRole", label);
+      set("adminAvatar", initial);
       set("acctRole", label);
     });
   </script>
@@ -47,21 +82,29 @@
 <body>
 
   <aside class="admin-sidebar">
+
     <div>
       <div class="side-head">
+
         <div class="side-logo">
           <img src="logo.png" alt="Logo" onerror="this.remove()">
         </div>
+
         <button class="side-toggle" type="button" onclick="toggleSidebar()" title="Toggle sidebar"
           aria-label="Toggle sidebar">
+
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
+
             <rect x="3" y="4" width="18" height="16" rx="2.5" />
             <path d="M9.5 4v16" />
+
           </svg>
         </button>
       </div>
+
       <nav class="side-nav">
+
         <a href="admin.html" title="Forms">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -70,6 +113,7 @@
           </svg>
           <span>Forms</span>
         </a>
+
         <a href="admin-content.html" title="Content">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -79,6 +123,7 @@
           </svg>
           <span>Content</span>
         </a>
+
         <a href="project-management.html" title="Project Management">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -87,6 +132,7 @@
           </svg>
           <span>Project Management</span>
         </a>
+
         <a href="inquiries.html" title="Inquiries">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -95,6 +141,7 @@
           </svg>
           <span>Inquiries</span>
         </a>
+
         <a href="clients-management.html" id="clientsManagementLink" title="Clients Management">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -105,6 +152,7 @@
           </svg>
           <span>Clients Management</span>
         </a>
+
         <a href="sources-files.html" title="Files">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -112,6 +160,7 @@
           </svg>
           <span>Files</span>
         </a>
+
         <a href="admin-calendar.html" class="active" title="Calendar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -122,6 +171,7 @@
           </svg>
           <span>Calendar</span>
         </a>
+
         <a href="admin-notifications.html" title="Notifications">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -131,33 +181,40 @@
           <span>Notifications</span>
           <em class="nav-badge" id="notifBadge" hidden></em>
         </a>
+
         <a href="settings.html" title="Settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
             <circle cx="12" cy="12" r="3" />
             <path
-              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 1 .33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 1 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 1-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
           <span>Settings</span>
         </a>
+
       </nav>
     </div>
 
     <button class="side-user" type="button" onclick="openAccount()" title="Account">
+
       <div class="side-avatar" id="adminAvatar">A</div>
+
       <div class="side-meta">
         <strong id="adminName">Admin</strong>
         <span id="adminRole"></span>
       </div>
+
       <svg class="side-dots" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <circle cx="12" cy="5" r="1.6" />
         <circle cx="12" cy="12" r="1.6" />
         <circle cx="12" cy="19" r="1.6" />
       </svg>
+
     </button>
   </aside>
 
   <div class="admin-main">
+
     <div class="admin-content">
 
       <div class="page-head">
@@ -165,108 +222,80 @@
           <h1>Dynamic Calendar</h1>
           <p>Manage and schedule your enterprise content releases and appointments.</p>
         </div>
-
-        <div class="view-toggle date-picker-wrapper">
-          <button type="button" class="view-btn date-picker-trigger" id="datePickerBtn" aria-expanded="false"
-            aria-controls="customDatePicker">
-            <span>Choose Date</span>
-            <span class="date-picker-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" class="lucide lucide-calendar-days preview-icon">
-                <path d="M8 2v3" />
-                <path d="M16 2v3" />
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <path d="M3 9h18" />
-                <path d="M8 13h.01" />
-                <path d="M12 13h.01" />
-                <path d="M16 13h.01" />
-                <path d="M8 17h.01" />
-                <path d="M12 17h.01" />
-                <path d="M16 17h.01" />
-              </svg>
-            </span>
-          </button>
-
-          <div class="custom-date-picker" id="customDatePicker" hidden>
-            <div class="custom-date-picker-head">
-              <button type="button" class="date-picker-nav" id="datePickerPrev" aria-label="Previous month">‹</button>
-              <span id="customDatePickerTitle">Loading...</span>
-              <button type="button" class="date-picker-nav" id="datePickerNext" aria-label="Next month">›</button>
-            </div>
-
-            <div class="date-picker-direct">
-              <input type="text" id="directDateInput" placeholder="YYYY-MM-DD" aria-label="Search for a date"
-                maxlength="10">
-              <button type="button" id="goToDateBtn">Go</button>
-            </div>
-
-            <div class="custom-date-picker-weekdays">
-              <span>Mo</span>
-              <span>Tu</span>
-              <span>We</span>
-              <span>Th</span>
-              <span>Fr</span>
-              <span>Sa</span>
-              <span>Su</span>
-            </div>
-
-            <div class="custom-date-picker-grid" id="customDatePickerGrid"></div>
-
-            <div class="custom-date-picker-footer">
-              <button type="button" id="customDatePickerToday">Today</button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Calendar grid -->
+
       <div class="panel">
+
         <div class="panel-head">
-          <h2>Calendar</h2>
-          <p>Meetings with your clients, by status. Pick a day to see what is on it.</p>
-        </div>
-        <div class="cal-head">
-          <div class="cal-head">
-            <div class="cal-controls">
-              <button class="nav-arrow" type="button" id="prevMonthBtn" aria-label="Previous">&lt;</button>
-
-              <span class="cal-month" id="calendarMonthTitle">Loading...</span>
-
-              <button class="nav-arrow" type="button" id="nextMonthBtn" aria-label="Next">&gt;</button>
-            </div>
+          <div>
+            <h2>Calendar</h2>
+            <p>Meetings with your clients, by status. Pick a day to see what is on it.</p>
           </div>
         </div>
+
+        <div class="cal-head">
+          <div class="cal-controls">
+
+            <button class="nav-arrow" type="button" id="prevMonthBtn" aria-label="Previous">&lt;</button>
+
+            <span class="cal-month" id="calendarMonthTitle">Loading...</span>
+
+            <button class="nav-arrow" type="button" id="nextMonthBtn" aria-label="Next">&gt;</button>
+
+          </div>
+        </div>
+
         <div class="calendar-grid" id="calendarGrid"></div>
+
         <div class="calendar-footer">
+
           <div class="calendar-color-guide">
             <span><i class="status-dot pending"></i> Pending</span>
             <span><i class="status-dot approved"></i> Approved</span>
             <span><i class="status-dot rejected"></i> Rejected</span>
             <span><i class="status-dot completed"></i> Completed</span>
           </div>
+
           <div class="calendar-bottom-actions">
+
+            <div class="date-picker-wrapper">
+              <label for="directDateInput">Choose Date</label>
+              <input type="text" id="directDateInput" placeholder="DD/MM/YYYY" autocomplete="off" inputmode="numeric"
+                aria-label="Choose date" class="date-picker-input">
+            </div>
+
             <button class="btn-today" type="button" id="todayBtn">Today</button>
+
           </div>
+
         </div>
       </div>
 
       <!-- What is on for the selected day -->
+
       <div class="panel">
+
         <div class="panel-head">
           <h2 id="dailyScheduleTitle">Daily Schedule</h2>
           <p>Meetings with your clients on the selected day.</p>
         </div>
+
         <div class="schedule-list" id="dailySchedule"></div>
+
       </div>
 
-      <!-- Requests waiting on an admin's answer, and only those: a decided one
-         has nothing left to do here and shows up in the calendar above. -->
+      <!-- Requests waiting on an admin's answer. Decided requests show up in the calendar above. -->
+
       <div class="card">
+
         <div class="section-head">
           <h3>Approvals Hub</h3>
         </div>
 
         <table class="data-table">
+
           <thead>
             <tr>
               <th>Meeting &amp; Survey Item</th>
@@ -275,82 +304,101 @@
               <th>Actions</th>
             </tr>
           </thead>
+
           <tbody id="approvalsTable">
             <tr>
               <td colspan="4" class="empty-cell">Loading...</td>
             </tr>
           </tbody>
+
         </table>
 
         <div class="pager" id="approvalsPager" hidden>
           <span class="pager-info" id="approvalsPagerInfo"></span>
           <div class="pager-pages" id="approvalsPagerPages"></div>
         </div>
+
       </div>
 
       <!-- Requests this admin team has sent out -->
+
       <div class="card">
+
         <div class="section-head">
           <h3>Your requests</h3>
         </div>
+
         <div class="request-list" id="yourRequests"></div>
 
         <div class="pager" id="requestsPager" hidden>
           <span class="pager-info" id="requestsPagerInfo"></span>
           <div class="pager-pages" id="requestsPagerPages"></div>
         </div>
+
       </div>
 
       <!-- Ask a client for time -->
+
       <div class="card">
+
         <div class="section-head">
           <h3>Send a new request</h3>
         </div>
+
         <p class="section-sub">Pick a client and ask for a slot. They confirm or decline it.</p>
 
         <div class="request-form">
+
           <div class="full">
             <label for="reqClient">Client</label>
+
             <select id="reqClient">
               <option value="">Select a client</option>
             </select>
+
             <p class="section-sub" style="margin:7px 0 0;">
               Every account at that company gets the request, one each, so they
               can answer for their own diary.
             </p>
           </div>
+
           <div>
             <label for="reqDate">Preferred date</label>
             <input type="date" id="reqDate">
           </div>
+
           <div>
             <label for="reqTime">Preferred time</label>
             <input type="time" id="reqTime">
           </div>
+
           <div class="full">
             <label for="reqTopic">Topic</label>
             <input type="text" id="reqTopic" maxlength="200" placeholder="e.g. Q3 content review">
           </div>
+
           <div class="full">
             <label for="reqNotes">Notes for the client</label>
             <textarea id="reqNotes" placeholder="Anything they should know before the call"></textarea>
           </div>
+
         </div>
 
-        <button class="btn-primary" style="margin-top:16px;" onclick="sendRequest()" id="sendRequestBtn">Send
-          request</button>
+        <button class="btn-primary" style="margin-top:16px;" onclick="sendRequest()" id="sendRequestBtn">
+          Send request
+        </button>
 
         <div class="form-status" id="requestStatus"></div>
-      </div>
 
+      </div>
 
     </div>
   </div>
 
-  <!-- One meeting request in full, opened from the kebab in the Approvals Hub.
-The decision buttons live here rather than only in the row, so approving
-happens with the notes on screen instead of a truncated line of them. -->
+  <!-- One meeting request in full, opened from the kebab in the Approvals Hub. -->
+
   <div class="acct-modal" id="requestModal">
+
     <div class="acct-box req-box">
 
       <div class="acct-head">
@@ -359,71 +407,85 @@ happens with the notes on screen instead of a truncated line of them. -->
       </div>
 
       <div class="req-body">
+
         <div class="req-topic" id="reqModalTopic">-</div>
         <span class="badge pending" id="reqModalStatus">Pending</span>
 
         <div class="req-meta">
+
           <div>
             <span>Requested by</span>
             <strong id="reqModalWho">-</strong>
           </div>
+
           <div>
             <span>Client</span>
             <strong id="reqModalClient">-</strong>
           </div>
+
           <div>
             <span>Date</span>
             <strong id="reqModalDate">-</strong>
           </div>
+
           <div>
             <span>Time</span>
             <strong id="reqModalTime">-</strong>
           </div>
+
         </div>
 
         <div class="req-notes-label">Notes</div>
         <div class="req-notes" id="reqModalNotes">-</div>
+
       </div>
 
-      <!-- Hidden on a request that has already been decided, so the bar is
-         never an empty strip. The x in the header is how it closes. -->
+      <!-- Hidden when a request has already been decided. -->
+
       <div class="req-foot" id="reqModalFoot">
-        <button type="button" class="req-decline" id="reqModalDecline"
-          onclick="decideFromModal('rejected')">Decline</button>
-        <button type="button" class="req-approve" id="reqModalApprove"
-          onclick="decideFromModal('approved')">Approve</button>
+
+        <button type="button" class="req-decline" id="reqModalDecline" onclick="decideFromModal('rejected')">
+          Decline
+        </button>
+
+        <button type="button" class="req-approve" id="reqModalApprove" onclick="decideFromModal('approved')">
+          Approve
+        </button>
+
       </div>
 
     </div>
   </div>
 
-  <!-- ACCOUNT POPUP (opened from the sidebar card) -->
+  <!-- ACCOUNT POPUP -->
+
   <div class="acct-modal" id="acctModal">
+
     <div class="acct-box" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
+
       <div class="acct-head">
         <h2 id="acctTitle">Account</h2>
         <button type="button" onclick="closeAccount()" aria-label="Close">&times;</button>
       </div>
+
       <div class="acct-body">
+
         <div class="acct-who">
           <span class="acct-label">Your role</span>
           <strong class="acct-role" id="acctRole"></strong>
         </div>
+
         <button class="acct-logout" type="button" onclick="logoutAdmin()">&#8617; Log out</button>
+
       </div>
     </div>
   </div>
 
-
-
   <script src="admin-calendar.js"></script>
-
   <script src="assets/notifications.js?v=1"></script>
   <script src="assets/shell.js?v=4"></script>
   <script src="assets/sources-lock.js?v=1"></script>
   <script src="assets/role-nav.js?v=2"></script>
-
-
 
 </body>
 

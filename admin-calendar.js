@@ -80,7 +80,68 @@ function parseDateStr(value) {
   const [y, m, d] = String(value || "")
     .split("-")
     .map(Number);
+
   return new Date(y || 1970, (m || 1) - 1, d || 1);
+}
+
+/* Convert YYYY-MM-DD into DD/MM/YYYY for the manual date input. */
+function formatDateInput(value) {
+  const [year, month, day] = String(value || "").split("-");
+
+  if (!year || !month || !day) return "";
+
+  return `${day}/${month}/${year}`;
+}
+
+/* Parse and validate DD/MM/YYYY without allowing invalid dates. */
+function parseDateInput(value) {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
+
+  if (!match) return null;
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+
+  const date = new Date(year, month - 1, day);
+
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return date;
+}
+
+/* Apply the manually entered date to the calendar. */
+function applyDirectDateInput(input) {
+  if (!input) return;
+
+  const value = input.value.trim();
+
+  if (!value) {
+    input.setCustomValidity("");
+    return;
+  }
+
+  const date = parseDateInput(value);
+
+  if (!date) {
+    input.setCustomValidity("Enter a valid date in DD/MM/YYYY format.");
+
+    input.reportValidity();
+    return;
+  }
+
+  input.setCustomValidity("");
+
+  selectedDate = toDateStr(date);
+  currentDate = new Date(date.getFullYear(), date.getMonth(), 1);
+
+  renderAll();
 }
 
 /** "3:00 PM" from either "15:00" or "15:00:00". */
@@ -100,6 +161,7 @@ function prettyTime(value) {
 /** "Aug 12, 2026". */
 function prettyDate(value) {
   const date = parseDateStr(value);
+
   return `${MONTHS_SHORT[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
 }
 
@@ -145,6 +207,7 @@ const DEMO_CLIENTS = ["Acme Media", "Northwind", "Vertex Labs"];
 function demoDate(offset) {
   const date = new Date();
   date.setDate(date.getDate() + offset);
+
   return toDateStr(date);
 }
 
@@ -296,6 +359,7 @@ async function loadClients() {
       DEMO_CLIENTS.map(
         (c) => `<option value="${esc(c)}">${esc(c)}</option>`,
       ).join("");
+
     return;
   }
 
@@ -347,6 +411,7 @@ function visibleDays() {
     return Array.from({ length: 7 }, (unused, i) => {
       const day = new Date(monday);
       day.setDate(monday.getDate() + i);
+
       return day;
     });
   }
@@ -364,17 +429,20 @@ function padCell(dayNumber) {
   const cell = document.createElement("div");
   cell.className = "day-cell other-month";
   cell.innerHTML = `<span>${dayNumber}</span>`;
+
   return cell;
 }
 
 // Show Today button only when the selected date or displayed month differs from today
 function updateTodayButton() {
   const todayBtn = document.getElementById("todayBtn");
+
   if (!todayBtn) return;
 
   const today = new Date();
   const todayStr = toDateStr(today);
   const isTodaySelected = selectedDate === todayStr;
+
   const isCurrentMonth =
     currentDate.getFullYear() === today.getFullYear() &&
     currentDate.getMonth() === today.getMonth();
@@ -420,6 +488,7 @@ function renderCalendar() {
   // grid re-parses it and would drop the click handlers set further down.
   if (currentView === "month") {
     const lead = (days[0].getDay() + 6) % 7;
+
     const prevLast = new Date(
       days[0].getFullYear(),
       days[0].getMonth(),
@@ -435,6 +504,7 @@ function renderCalendar() {
     const dateStr = toDateStr(day);
 
     const cell = document.createElement("div");
+
     cell.className =
       "day-cell" +
       (dateStr === todayStr ? " today-cell" : "") +
@@ -449,6 +519,7 @@ function renderCalendar() {
       .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")))
       .map((a) => {
         const title = a.topic || a.title || "Meeting";
+
         const meta = [a.user_name, prettyTime(a.time)]
           .filter(Boolean)
           .join(" · ");
@@ -471,6 +542,14 @@ function renderCalendar() {
 
     cell.onclick = () => {
       selectedDate = dateStr;
+
+      const directDateInput = document.getElementById("directDateInput");
+
+      if (directDateInput) {
+        directDateInput.value = formatDateInput(selectedDate);
+        directDateInput.setCustomValidity("");
+      }
+
       renderCalendar();
       renderDailySchedule();
     };
@@ -530,8 +609,8 @@ function renderDailySchedule() {
       const who = row.company_name || row.client || row.user_name || "Client";
 
       /* A wide screen gets the whole row, as it always did. A phone keeps the
-       meeting and the client and reaches the rest through the eye - see the
-       .wide-only rules in the phone block. */
+         meeting and the client and reaches the rest through the eye - see the
+         .wide-only rules in the phone block. */
       return `
       <div class="schedule-row">
         <div class="schedule-date">
@@ -623,12 +702,14 @@ function renderApprovals() {
     table.innerHTML = `
       <tr><td colspan="4" class="empty-cell">Nothing waiting on you.</td></tr>
     `;
+
     renderApprovalsPager(0, 0, 0, 0);
     return;
   }
 
   // Answering the last request on a page leaves that page empty.
   const totalPages = Math.max(1, Math.ceil(rows.length / APPROVALS_PAGE_SIZE));
+
   approvalsPage = Math.min(Math.max(1, approvalsPage), totalPages);
 
   const start = (approvalsPage - 1) * APPROVALS_PAGE_SIZE;
@@ -714,6 +795,7 @@ function openRequestModal(id) {
 
   const set = (elementId, value) => {
     const element = document.getElementById(elementId);
+
     if (element) element.innerText = value;
   };
 
@@ -722,17 +804,20 @@ function openRequestModal(id) {
 
   set("reqModalTopic", row.topic || row.title || "Meeting");
   set("reqModalWho", (fromUs ? row.admin_name : row.user_name) || "-");
+
   set(
     "reqModalClient",
     [row.user_name, row.company_name || row.client]
       .filter(Boolean)
       .join(" · ") || "-",
   );
+
   set("reqModalDate", prettyDate(row.date));
   set("reqModalTime", prettyTime(row.time));
   set("reqModalNotes", (row.notes || "").trim() || "No notes.");
 
   const status = document.getElementById("reqModalStatus");
+
   status.className = "badge " + esc(row.status || "pending");
   status.innerText = statusLabel(row.status);
 
@@ -741,6 +826,7 @@ function openRequestModal(id) {
      only ever lists pending rows anyway - so this is normally true there and
      false everywhere else. */
   const decidable = !fromUs && (row.status || "pending") === "pending";
+
   document.getElementById("reqModalFoot").hidden = !decidable;
 
   document.getElementById("requestModal").classList.add("show");
@@ -755,27 +841,40 @@ let linkedAppointmentHandled = false;
 
 function openLinkedAppointment() {
   if (linkedAppointmentHandled) return;
+
   linkedAppointmentHandled = true;
 
   const id = new URLSearchParams(location.search).get("appointment");
+
   if (!/^\d+$/.test(id || "")) return;
 
   const row = calendarEvents.appointments.find(
     (a) => Number(a.id) === Number(id),
   );
+
   if (!row) return;
 
   if (row.date) {
     selectedDate = row.date;
     currentDate = parseDateStr(row.date);
+
+    const directDateInput = document.getElementById("directDateInput");
+
+    if (directDateInput) {
+      directDateInput.value = formatDateInput(selectedDate);
+      directDateInput.setCustomValidity("");
+    }
+
     renderCalendar();
     renderDailySchedule();
   }
+
   openRequestModal(row.id);
 }
 
 function closeRequestModal() {
   openRequestId = null;
+
   document.getElementById("requestModal").classList.remove("show");
 }
 
@@ -794,7 +893,10 @@ document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
 
   const modal = document.getElementById("requestModal");
-  if (modal && modal.classList.contains("show")) closeRequestModal();
+
+  if (modal && modal.classList.contains("show")) {
+    closeRequestModal();
+  }
 });
 
 /* ── Your requests ─────────────────────────────────────────────────────── */
@@ -859,12 +961,14 @@ function renderYourRequests() {
 
   if (!rows.length) {
     list.innerHTML = `<div class="empty-cell" style="padding:22px 0;">Your team has not asked a client for a meeting yet.</div>`;
+
     renderRequestsPager(0, 0, 0, 0);
     return;
   }
 
   // Answering a request can shorten the list out from under the current page.
   const totalPages = Math.max(1, Math.ceil(rows.length / REQUESTS_PAGE_SIZE));
+
   requestsPage = Math.min(Math.max(1, requestsPage), totalPages);
 
   const start = (requestsPage - 1) * REQUESTS_PAGE_SIZE;
@@ -900,7 +1004,9 @@ async function respondRequest(id, status) {
     const row = calendarEvents.appointments.find(
       (a) => Number(a.id) === Number(id),
     );
+
     if (row) row.status = status;
+
     renderAll();
     return;
   }
@@ -916,6 +1022,7 @@ async function respondRequest(id, status) {
     });
 
     const data = await res.json();
+
     alert(data.message || "Status updated!");
 
     await fetchCalendarData();
@@ -1022,240 +1129,75 @@ async function sendRequest() {
 function logoutAdmin() {
   localStorage.removeItem("admin_token");
   localStorage.removeItem("admin_user");
+
   window.location.href = "admin-login.html";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const datePickerBtn = document.getElementById("datePickerBtn");
-  const customDatePicker = document.getElementById("customDatePicker");
-  const customDatePickerTitle = document.getElementById(
-    "customDatePickerTitle",
-  );
-  const customDatePickerGrid = document.getElementById("customDatePickerGrid");
   const directDateInput = document.getElementById("directDateInput");
+  const prevMonthBtn = document.getElementById("prevMonthBtn");
+  const nextMonthBtn = document.getElementById("nextMonthBtn");
+  const todayBtn = document.getElementById("todayBtn");
 
-  function renderCustomDatePicker() {
-    if (!customDatePickerGrid) return;
+  // Initialize the manual date input using DD/MM/YYYY.
+  if (directDateInput) {
+    directDateInput.value = formatDateInput(selectedDate);
 
-    const year = currentDate.getFullYear();
-    const month = currentDate.getMonth();
+    // Clear the previous validation message while the user is typing.
+    directDateInput.addEventListener("input", () => {
+      directDateInput.setCustomValidity("");
+    });
 
-    customDatePickerTitle.textContent = new Date(
-      year,
-      month,
-      1,
-    ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    // Apply the date when the user leaves the input.
+    directDateInput.addEventListener("blur", () => {
+      applyDirectDateInput(directDateInput);
+    });
 
-    customDatePickerGrid.innerHTML = "";
+    // Apply the date immediately when the user presses Enter.
+    directDateInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
 
-    const firstDay = new Date(year, month, 1).getDay();
-    const startOffset = (firstDay + 6) % 7;
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const daysInPreviousMonth = new Date(year, month, 0).getDate();
+        applyDirectDateInput(directDateInput);
+        directDateInput.blur();
+      }
+    });
+  }
 
-    for (let i = 0; i < 42; i++) {
-      let day;
-      let date;
-      let otherMonth = false;
+  // Navigate to the previous month.
+  if (prevMonthBtn) {
+    prevMonthBtn.addEventListener("click", () => {
+      currentDate.setDate(1);
+      currentDate.setMonth(currentDate.getMonth() - 1);
 
-      if (i < startOffset) {
-        day = daysInPreviousMonth - startOffset + i + 1;
-        date = new Date(year, month - 1, day);
-        otherMonth = true;
-      } else if (i >= startOffset + daysInMonth) {
-        day = i - startOffset - daysInMonth + 1;
-        date = new Date(year, month + 1, day);
-        otherMonth = true;
-      } else {
-        day = i - startOffset + 1;
-        date = new Date(year, month, day);
+      renderCalendar();
+    });
+  }
+
+  // Navigate to the next month.
+  if (nextMonthBtn) {
+    nextMonthBtn.addEventListener("click", () => {
+      currentDate.setDate(1);
+      currentDate.setMonth(currentDate.getMonth() + 1);
+
+      renderCalendar();
+    });
+  }
+
+  // Return to today's date.
+  if (todayBtn) {
+    todayBtn.addEventListener("click", () => {
+      currentDate = new Date();
+      selectedDate = toDateStr(new Date());
+
+      if (directDateInput) {
+        directDateInput.value = formatDateInput(selectedDate);
+        directDateInput.setCustomValidity("");
       }
 
-      const dateString = toDateStr(date);
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.textContent = day;
-      button.setAttribute("aria-label", dateString);
-
-      if (dateString === selectedDate) button.classList.add("selected");
-      if (dateString === toDateStr(new Date())) button.classList.add("today");
-      if (otherMonth) button.classList.add("other-month");
-
-      button.addEventListener("click", () => {
-        selectedDate = dateString;
-        currentDate = new Date(date.getFullYear(), date.getMonth(), 1);
-
-        renderAll();
-        renderCustomDatePicker();
-
-        customDatePicker.hidden = true;
-        datePickerBtn.setAttribute("aria-expanded", "false");
-      });
-
-      customDatePickerGrid.appendChild(button);
-    }
+      renderAll();
+    });
   }
-
-  datePickerBtn.onclick = () => {
-    const isOpening = customDatePicker.hidden;
-
-    if (isOpening) {
-      currentDate = parseDateStr(selectedDate);
-      renderCustomDatePicker();
-    }
-
-    customDatePicker.hidden = !isOpening;
-    datePickerBtn.setAttribute("aria-expanded", String(isOpening));
-  };
-
-  document.getElementById("datePickerPrev").onclick = () => {
-    currentDate.setMonth(currentDate.getMonth() - 1);
-    renderCustomDatePicker();
-  };
-
-  document.getElementById("datePickerNext").onclick = () => {
-    currentDate.setMonth(currentDate.getMonth() + 1);
-    renderCustomDatePicker();
-  };
-
-  function goToEnteredDate() {
-    const value = directDateInput.value.trim();
-
-    if (!value) return;
-
-    let date = null;
-    let match;
-
-    // YYYY-MM-DD or YYYY/MM/DD
-    match = value.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
-
-    if (match) {
-      date = new Date(+match[1], +match[2] - 1, +match[3]);
-    } else {
-      // DD/MM/YYYY, DD-MM-YYYY, or MM/DD/YYYY
-      match = value.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
-
-      if (match) {
-        const first = +match[1];
-        const second = +match[2];
-        const year = +match[3];
-
-        // If one number is above 12, the format is unambiguous.
-        // Otherwise, interpret as DD/MM/YYYY.
-        const day = first > 12 ? first : second > 12 ? second : first;
-        const month = first > 12 ? second : second > 12 ? first : second;
-
-        date = new Date(year, month - 1, day);
-      } else {
-        // Natural language formats supported by the browser, e.g. 25 Dec 2026
-        const parsed = Date.parse(value);
-
-        if (!Number.isNaN(parsed)) {
-          date = new Date(parsed);
-        }
-      }
-    }
-
-    // Reject invalid or impossible dates.
-    if (
-      !date ||
-      Number.isNaN(date.getTime()) ||
-      !/^\d{4}$/.test(String(date.getFullYear())) ||
-      !isValidEnteredDate(value, date)
-    ) {
-      alert(
-        "Couldn't recognize that date. Try a format like 25/12/2026 or 2026-12-25.",
-      );
-      return;
-    }
-
-    selectedDate = toDateStr(date);
-    currentDate = new Date(date.getFullYear(), date.getMonth(), 1);
-
-    renderAll();
-    renderCustomDatePicker();
-
-    customDatePicker.hidden = true;
-    datePickerBtn.setAttribute("aria-expanded", "false");
-  }
-
-  function isValidEnteredDate(value, date) {
-    const match = value.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
-
-    if (match) {
-      return (
-        date.getFullYear() === +match[1] &&
-        date.getMonth() === +match[2] - 1 &&
-        date.getDate() === +match[3]
-      );
-    }
-
-    const numericMatch = value.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
-
-    if (numericMatch) {
-      const first = +numericMatch[1];
-      const second = +numericMatch[2];
-      const year = +numericMatch[3];
-
-      const day = first > 12 ? first : second > 12 ? first : second;
-      const month = first > 12 ? second : second > 12 ? first : first;
-
-      return (
-        date.getFullYear() === year &&
-        date.getMonth() === month - 1 &&
-        date.getDate() === day
-      );
-    }
-
-    return true;
-  }
-
-  document.getElementById("goToDateBtn").onclick = goToEnteredDate;
-
-  directDateInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      goToEnteredDate();
-    }
-  });
-
-  document.getElementById("customDatePickerToday").onclick = () => {
-    selectedDate = toDateStr(new Date());
-    currentDate = new Date();
-
-    renderAll();
-    customDatePicker.hidden = true;
-    datePickerBtn.setAttribute("aria-expanded", "false");
-  };
-
-  document.getElementById("prevMonthBtn").onclick = () => {
-    currentDate.setDate(1);
-    currentDate.setMonth(currentDate.getMonth() - 1);
-    renderCalendar();
-  };
-
-  document.getElementById("nextMonthBtn").onclick = () => {
-    currentDate.setDate(1);
-    currentDate.setMonth(currentDate.getMonth() + 1);
-    renderCalendar();
-  };
-
-  document.getElementById("todayBtn").onclick = () => {
-    currentDate = new Date();
-    selectedDate = toDateStr(new Date());
-    renderAll();
-  };
-
-  document.addEventListener("click", (event) => {
-    if (
-      !event.target.closest(".date-picker-wrapper") &&
-      !customDatePicker.hidden
-    ) {
-      customDatePicker.hidden = true;
-      datePickerBtn.setAttribute("aria-expanded", "false");
-    }
-  });
 
   loadClients();
   fetchCalendarData();
@@ -1268,6 +1210,7 @@ document.addEventListener("DOMContentLoaded", () => {
   var CALENDAR_ROLES = ["owner", "super_admin", "account_manager"];
 
   var role = "";
+
   try {
     role =
       (JSON.parse(localStorage.getItem("admin_user") || "{}") || {}).role || "";

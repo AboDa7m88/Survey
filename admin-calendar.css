@@ -1,3 +1,7 @@
+/* ================================
+   Global
+================================ */
+
 * {
     margin: 0;
     padding: 0;
@@ -5,13 +9,25 @@
     font-family: Arial, sans-serif;
 }
 
+:root {
+    --brand: #c9000b;
+    --nav-active: #1b1e3a;
+    --text: #101828;
+    --muted: #667085;
+    --line: #eaecf0;
+    --sidebar-w: 260px;
+}
+
 body {
     background: #f6f7fb;
     color: #101828;
-    padding: 35px;
+    padding: 0;
 }
 
-/* Control Form & Tables */
+/* ================================
+   Forms & Badges
+================================ */
+
 label {
     display: block;
     font-weight: bold;
@@ -29,13 +45,12 @@ input {
     outline: none;
 }
 
-
 .badge {
+    display: inline-block;
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;
-    display: inline-block;
 }
 
 .badge.pending {
@@ -53,195 +68,40 @@ input {
     color: #c9000b;
 }
 
-/* ── Admin shell: sidebar + header (shared across admin pages) ── */
-:root {
-    --brand: #c9000b;
-    --nav-active: #1b1e3a;
-    --text: #101828;
-    --muted: #667085;
-    --line: #eaecf0;
-    --sidebar-w: 260px;
-}
-
-body {
-    padding: 0
-}
+/* ================================
+   Admin Layout
+================================ */
 
 .admin-sidebar {
-    width: var(--sidebar-w);
-    background: #fff;
-    border-right: 1px solid var(--line);
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-    padding: 26px 12px 18px;
+    z-index: 100;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    z-index: 100;
-}
-
-.side-logo {
-    padding: 0 6px;
-    margin-bottom: 30px
-}
-
-.side-logo img {
-    width: 150px;
-    max-width: 100%;
-    height: auto;
-    display: block
-}
-
-.side-nav a {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    text-decoration: none;
-    color: var(--muted);
-    padding: 11px 12px;
-    border-radius: 10px;
-    margin-bottom: 4px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background .15s, color .15s;
-}
-
-.side-nav a svg {
-    width: 18px;
-    height: 18px;
-    flex: none
-}
-
-.side-nav a:hover {
-    background: #f6f7f9;
-    color: var(--text)
-}
-
-.side-nav a.active {
-    background: var(--nav-active);
-    color: #fff
-}
-
-.side-user {
-    width: 100%;
-    font: inherit;
-    text-align: left;
+    width: var(--sidebar-w);
+    padding: 26px 12px 18px;
     background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    cursor: pointer;
-    transition: background .15s, border-color .15s;
-}
-
-.side-user:hover {
-    background: #fafbfc;
-    border-color: #d7dae0
-}
-
-.side-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #dce3ff;
-    color: #3745a4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 13px;
-    flex: none;
-}
-
-.side-meta {
-    flex: 1;
-    min-width: 0
-}
-
-.side-meta strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis
-}
-
-.side-meta span {
-    font-size: 11px;
-    color: #98a2b3
-}
-
-.side-dots {
-    color: #98a2b3;
-    flex: none
+    border-right: 1px solid var(--line);
 }
 
 .admin-main {
+    width: calc(100% - var(--sidebar-w));
+    min-height: 100vh;
     margin-left: var(--sidebar-w);
-    width: calc(100% - var(--sidebar-w))
+    transition: width .18s ease, margin-left .18s ease;
 }
 
 .admin-content {
-    padding: 35px
+    padding: 24px 28px;
 }
 
-/* ── Collapsible sidebar ── */
-:root.sidebar-collapsed {
-    --sidebar-w: 78px
-}
+/* ================================
+   Sidebar
+================================ */
 
-.admin-sidebar,
-.admin-main {
-    transition: width .18s ease, margin-left .18s ease
-}
-
-:root.sidebar-collapsed .admin-sidebar {
-    padding: 26px 4px 18px
-}
-
-:root.sidebar-collapsed .side-logo {
-    padding: 0
-}
-
-:root.sidebar-collapsed .side-logo img {
-    display: none
-}
-
-:root.sidebar-collapsed .side-nav a {
-    justify-content: center;
-    padding: 12px 0
-}
-
-:root.sidebar-collapsed .side-nav a span {
-    display: none
-}
-
-/* The account card is the only entry point to logout — collapse it, never hide it. */
-:root.sidebar-collapsed .side-user {
-    justify-content: center;
-    padding: 8px
-}
-
-:root.sidebar-collapsed .side-meta,
-:root.sidebar-collapsed .side-dots {
-    display: none
-}
-
-@media(max-width:950px) {
-
-    .admin-content {
-        padding: 24px 18px
-    }
-}
-
-/* ── Shell refresh: the collapse control lives in the sidebar head ── */
 .side-head {
     display: flex;
     align-items: center;
@@ -253,104 +113,241 @@ body {
 }
 
 .side-logo {
+    flex: 1;
+    min-width: 0;
     padding: 0;
     margin: 0;
-    flex: 1;
-    min-width: 0
 }
 
 .side-logo img {
+    display: block;
     width: 132px;
     max-width: 100%;
     height: auto;
-    display: block
 }
 
 .side-toggle {
-    width: 34px;
-    height: 34px;
-    flex: none;
-    border-radius: 9px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
     transition: background .15s, color .15s;
 }
 
 .side-toggle:hover {
     background: #f2f4f8;
-    color: var(--text)
+    color: var(--text);
 }
 
 .side-toggle svg {
     width: 18px;
-    height: 18px
+    height: 18px;
 }
 
-/* Collapsed to 78px the wordmark is illegible, so the head keeps only the toggle. */
-:root.sidebar-collapsed .side-head {
-    justify-content: center;
-    margin-bottom: 22px
-}
-
-:root.sidebar-collapsed .side-logo {
-    display: none
-}
-
-/* Tighter nav rows: the active/hover pill was heavier than the label needs. */
 .side-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
     gap: 10px;
     padding: 8px 10px;
+    margin-bottom: 2px;
     border-radius: 9px;
-    margin-bottom: 2px
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .15s, color .15s;
 }
 
 .side-nav a svg {
+    flex: none;
     width: 17px;
-    height: 17px
+    height: 17px;
+}
+
+.side-nav a:hover {
+    background: #f6f7f9;
+    color: var(--text);
+}
+
+.side-nav a.active {
+    background: var(--nav-active);
+    color: #fff;
+}
+
+.side-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.side-user:hover {
+    background: #fafbfc;
+    border-color: #d7dae0;
+}
+
+.side-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #dce3ff;
+    color: #3745a4;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.side-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.side-meta strong {
+    display: block;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.side-meta span {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.side-dots {
+    flex: none;
+    color: #98a2b3;
+}
+
+/* ================================
+   Collapsible Sidebar
+================================ */
+
+:root.sidebar-collapsed {
+    --sidebar-w: 78px;
+}
+
+.admin-sidebar {
+    transition: width .18s ease, padding .18s ease;
+}
+
+:root.sidebar-collapsed .admin-sidebar {
+    padding: 26px 4px 18px;
+}
+
+:root.sidebar-collapsed .side-head {
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+:root.sidebar-collapsed .side-logo {
+    display: none;
 }
 
 :root.sidebar-collapsed .side-nav a {
+    justify-content: center;
     width: 38px;
     height: 38px;
     padding: 0;
     margin: 0 auto 4px;
     border-radius: 10px;
+}
+
+:root.sidebar-collapsed .side-nav a span {
+    display: none;
+}
+
+:root.sidebar-collapsed .side-user {
     justify-content: center;
+    padding: 8px;
 }
 
-
-@media(max-width:950px) {
-
-    /* Force-collapsed below this width, so the head has nothing left to show. */
-    .side-head {
-        display: none
-    }
+:root.sidebar-collapsed .side-meta,
+:root.sidebar-collapsed .side-dots {
+    display: none;
 }
 
-/* ── Calendar page vocabulary, shared with dashboard.html ── */
+/* ================================
+   Navigation Badge
+================================ */
+
+.nav-badge {
+    min-width: 18px;
+    padding: 3px 6px;
+    margin-left: auto;
+    border-radius: 9px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+}
+
+.nav-badge[hidden] {
+    display: none;
+}
+
+.side-nav a.active .nav-badge {
+    background: #fff;
+    color: var(--nav-active);
+}
+
+:root.sidebar-collapsed .nav-badge {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 0;
+}
+
+/* ================================
+   Cards & Panels
+================================ */
+
 .card {
-    background: #ffffff;
-    border-radius: 20px;
     padding: 24px;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.04);
     margin-bottom: 34px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .04);
 }
 
-/* ── Calendar and Daily Schedule panels ──
-   The same shell, month bar and grid as the per-client calendar in
-   user-details.html. Only these two panels use it; every other section
-   keeps .card. */
 .panel {
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.04);
     overflow: hidden;
     margin-bottom: 34px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .04);
 }
 
 .panel-head {
@@ -359,9 +356,9 @@ body {
 }
 
 .panel-head h2 {
-    font-size: 18px;
     margin-bottom: 4px;
     color: var(--text);
+    font-size: 18px;
 }
 
 .panel-head p {
@@ -369,1434 +366,46 @@ body {
     font-size: 13px;
 }
 
-.cal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 22px 28px;
-    border-bottom: 1px solid #eef1f5;
-}
-
-.cal-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.cal-month {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--text);
-    min-width: 170px;
-}
-
-.nav-arrow {
-    border: 1px solid var(--line);
-    background: #ffffff;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 16px;
-    user-select: none;
-}
-
-.nav-arrow:hover {
-    background: #f1f5f9;
-}
-
-.btn-today {
-    border: 1px solid var(--line);
-    background: #ffffff;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.btn-today:hover {
-    background: #f1f5f9;
-}
-
-.btn-primary {
-    background: var(--nav-active);
-    color: #ffffff;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.btn-primary:hover {
-    background: #a80009;
-}
-
-/* Calendar Dynamic Grid */
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    border-top: 1px solid #eaecf0;
-    border-left: 1px solid #eaecf0;
-    margin: 22px 28px 28px;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.day-header {
-    background: #f8fafc;
-    padding: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #64748b;
-    border-right: 1px solid #eaecf0;
-    border-bottom: 1px solid #eaecf0;
-    text-align: center;
-}
-
-.day-cell {
-    min-width: 0;
-    min-height: 104px;
-    padding: 8px;
-    border-right: 1px solid #eaecf0;
-    border-bottom: 1px solid #eaecf0;
-    background: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    color: #64748b;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-}
-
-.day-cell.other-month {
-    background: #fdfdfd;
-    color: #cbd5e1;
-    cursor: default;
-}
-
-.day-cell.today-cell {
-    background: #f0f9ff;
-}
-
-/* The day the schedule panel below is describing. */
-.day-cell.selected-cell {
-    box-shadow: inset 0 0 0 2px var(--nav-active);
-}
-
-.day-cell.today-cell>span {
-    background: #0284c7;
-    color: #ffffff;
-    padding: 2px 6px;
-    border-radius: 12px;
-    width: max-content;
-}
-
-/* At most two lines - the title, then the time - each cut with an ellipsis,
-   so a long title never stretches the cell. The full text is the tooltip. */
-.event-card {
-    min-width: 0;
-    overflow: hidden;
-    padding: 6px;
-    border-radius: 6px;
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 1.3;
-}
-
-.event-card .ev-line {
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* A day holds three cards; the rest are behind this, and in the schedule below. */
-.more-events {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--muted);
-    padding: 0 2px;
-}
-
-.more-events:hover {
-    color: var(--text);
-}
-
-.event-card.approved {
-    background: #e8faef;
-    border: 1px solid #b8e7c8;
-    color: #17803d;
-}
-
-.event-card.pending {
-    background: #fef3c7;
-    border: 1px solid #fde68a;
-    color: #b45309;
-}
-
-.event-card.rejected {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #dc2626;
-}
-
-
-/* Same page header as every other admin page: 30px title, 28px of air
-   below it, and whatever control the page owns on the right. */
-.page-head {
-    margin-bottom: 28px;
-}
-
-.page-title h1 {
-    font-size: 30px;
-    color: var(--text);
-    margin-bottom: 8px;
-}
-
-.page-title p {
-    font-size: 14px;
-    color: var(--muted);
-    max-width: 620px;
-}
-
-
-/* ── Redesigned calendar page ──────────────────────────────────────────────
-   The panels below the grid: daily schedule, approvals hub, request lists
-   and the request form. Everything reuses .card as its shell. */
+/* ================================
+   Page Header
+================================ */
 
 .page-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 24px;
-    flex-wrap: wrap;
+    margin-bottom: 28px;
 }
 
-.view-toggle {
-    display: flex;
-    background: #f2f4f7;
-    padding: 4px;
-    border-radius: 9px;
-    flex: none;
+.page-title h1 {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 30px;
 }
 
-.view-btn {
-    border: none;
-    background: transparent;
-    padding: 6px 16px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    color: #667085;
-    border-radius: 6px;
-    cursor: pointer;
+.page-title p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.view-btn.active {
-    background: #ffffff;
-    color: #101828;
-    box-shadow: 0 2px 4px rgba(16, 24, 40, .06);
-}
+/* ================================
+   Calendar Header & Controls
+================================ */
 
-/* ── Section heads ── */
-.section-head {
+.cal-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-}
-
-.section-head h3 {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text);
-}
-
-.section-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 16px;
-}
-
-.section-link {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--nav-active);
-    text-decoration: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.section-link:hover {
-    text-decoration: underline;
-}
-
-/* ── Daily schedule ── */
-.schedule-list {
-    display: flex;
-    flex-direction: column;
-    padding: 8px 28px 26px;
-}
-
-.schedule-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 0;
-    border-top: 1px solid #f1f3f7;
-}
-
-.schedule-row:first-child {
-    border-top: none;
-}
-
-/* The little month/day block on the left of each row. */
-.schedule-date {
-    flex: none;
-    width: 46px;
-    text-align: center;
-    border-radius: 10px;
-    background: #f6f7fb;
-    padding: 6px 0;
-}
-
-.schedule-date .m {
-    display: block;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .6px;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.schedule-date .d {
-    display: block;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--text);
-}
-
-.schedule-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.schedule-info h4 {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 3px;
-}
-
-.schedule-info p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.schedule-time {
-    flex: none;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-}
-
-/* ── Tables inside the new panels ── */
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.data-table th {
-    text-align: left;
-    background: transparent;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 0 12px 10px 0;
-    border-bottom: 1px solid #eef1f5;
-}
-
-.data-table td {
-    padding: 14px 12px 14px 0;
-    border-bottom: 1px solid #f1f3f7;
-    font-size: 13px;
-    vertical-align: middle;
-}
-
-.data-table tr:last-child td {
-    border-bottom: none;
-}
-
-.data-table .primary-cell {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--text);
-}
-
-.data-table .sub-cell {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-}
-
-.data-table .empty-cell {
-    text-align: center;
-    color: var(--muted);
-    padding: 22px 0;
-}
-
-/* Requester cell: avatar + name. */
-.who {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.who-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #dce3ff;
-    color: #3745a4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 800;
-    flex: none;
-}
-
-.who strong {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-/* ── Approve / decline circles ── */
-.row-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.icon-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: #ffffff;
-    color: #475467;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
     padding: 0;
-}
-
-.icon-btn svg {
-    width: 15px;
-    height: 15px;
-}
-
-.icon-btn:hover {
-    background: #f6f7f9;
-}
-
-.icon-btn.confirm {
-    background: var(--nav-active);
-    border-color: var(--nav-active);
-    color: #ffffff;
-}
-
-.icon-btn.confirm:hover {
-    background: #2a2f5c;
-}
-
-.icon-btn:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-/* The eye that opens a row in full, in the Daily Schedule and Your requests.
-   Same 32px square as the approve/decline circles beside it in the hub, so
-   the three read as one family of row controls.
-
-   display:none is here rather than in a rule of its own further up: this one
-   would come later and win the tie, and the row would keep its eye on a
-   desktop that is already showing everything the eye opens. The phone block
-   turns it back on. */
-.eye-btn {
-    display: none;
-    flex: none;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #ffffff;
-    color: #475467;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.eye-btn:hover {
-    background: #f6f7f9;
-}
-
-.eye-btn svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* ── "Your requests" cards ── */
-.request-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Same pager as the admin content and clients lists. */
-.pager {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-}
-
-.pager[hidden] {
-    display: none;
-}
-
-.pager-info {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-}
-
-.pager-pages {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.pager button {
-    min-width: 36px;
-    height: 36px;
-    padding: 0 12px;
-    border: 1px solid #dfe3ea;
-    background: #fff;
-    border-radius: 9px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    cursor: pointer;
-}
-
-.pager button:hover:not(:disabled) {
-    background: #f6f7f9;
-}
-
-.pager button.current {
-    background: var(--nav-active);
-    border-color: var(--nav-active);
-    color: #fff;
-}
-
-.pager button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
-}
-
-.request-item {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.request-item h4 {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 3px;
-}
-
-.request-item p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* ── Request form ── */
-.request-form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.request-form .full {
-    grid-column: 1 / -1;
-}
-
-.request-form label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 7px;
-}
-
-.request-form input,
-.request-form select,
-.request-form textarea {
-    width: 100%;
-    padding: 11px 13px;
-    border: 1px solid #dfe3ea;
-    border-radius: 10px;
-    font: inherit;
-    font-size: 13px;
-    color: var(--text);
-    background: #ffffff;
-    outline: none;
-}
-
-.request-form input:focus,
-.request-form select:focus,
-.request-form textarea:focus {
-    border-color: var(--nav-active);
-}
-
-.request-form textarea {
-    min-height: 96px;
-    resize: vertical;
-}
-
-.form-status {
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 12px;
-}
-
-.form-status.error {
-    color: var(--brand);
-}
-
-.form-status.ok {
-    color: #17803d;
-}
-
-/* Phone: the request form goes to one column. iPad keeps two. */
-@media (max-width: 600px) {
-    .request-form {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-/* ── Unread badge on the Notifications nav item ──
-   Collapsed, the sidebar hides labels, so the count degrades to a dot on
-   the icon - the same affordance the old topbar bell had. */
-.side-nav a {
-    position: relative
-}
-
-.nav-badge {
-    margin-left: auto;
-    font-style: normal;
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 1;
-    min-width: 18px;
-    padding: 3px 6px;
-    border-radius: 9px;
-    background: var(--brand);
-    color: #fff;
-    text-align: center;
-}
-
-.nav-badge[hidden] {
-    display: none
-}
-
-.side-nav a.active .nav-badge {
-    background: #fff;
-    color: var(--nav-active)
-}
-
-:root.sidebar-collapsed .nav-badge {
-    position: absolute;
-    top: 4px;
-    right: 8px;
-    margin: 0;
-    width: 8px;
-    height: 8px;
-    min-width: 0;
-    padding: 0;
-    border-radius: 50%;
-    font-size: 0;
-    border: 2px solid #fff;
-}
-
-/* ── Dropdown arrow ──
-   Chrome pins the native select arrow to the right border and ignores
-   padding-right, so it is replaced with one that can be placed. The extra
-   selectors match the class rules that set `background` as a shorthand -
-   without them, those rules would reset this image away. */
-select,
-.panel-body select,
-.assignment-box select,
-select.client-filter {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    background-size: 12px;
-    padding-right: 38px;
-}
-
-/* ── Calendar panels on a tablet (iPad) ── */
-@media (max-width: 950px) {
-    .panel {
-        overflow-x: auto;
-    }
-
-    .panel-head,
-    .cal-head,
-    .schedule-list {
-        padding-left: 18px;
-        padding-right: 18px;
-    }
-
-    .calendar-grid {
-        margin: 18px;
-        min-width: 560px;
-    }
-
-    .day-cell {
-        min-height: 88px;
-    }
-}
-
-/* ── Phone layout ─────────────────────────────────────────────────────────
-   Phone: the month grid keeps all seven columns - a calendar that scrolls
-   sideways stops reading as a month - but a 53px cell has no room for event
-   cards, so each one collapses to a coloured dot and the day is opened by
-   tapping it. The Daily Schedule panel below already renders the selected
-   day in full, which is the detail view. */
-
-@media (max-width: 600px) {
-
-    .cal-month {
-        min-width: 0;
-    }
-
-    .cal-controls {
-        gap: 8px;
-    }
-
-    /* Seven 50px columns fit the phone, so the grid stops scrolling sideways. */
-    .calendar-grid {
-        min-width: 0;
-        margin-left: 18px;
-        margin-right: 18px;
-    }
-
-    /* Three dots are the cap here too; the schedule list has the rest. */
-    .calendar-grid:not(.one-day) .day-cell .more-events {
-        display: none;
-    }
-
-    .panel {
-        margin-bottom: 22px;
-    }
-
-    .day-header {
-        padding: 8px 2px;
-        font-size: 10px;
-    }
-
-    /* Row rather than column so the dots flow beside each other under the
-     date, which is given a full line of its own.
-
-     :not(.one-day) throughout: the dot treatment exists because a 53px cell
-     in a seven-column grid has no room for a card. Day view is one column
-     wide, so there it would be throwing away the space it just gained. */
-    .calendar-grid:not(.one-day) .day-cell {
-        min-height: 58px;
-        padding: 5px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-content: flex-start;
-        gap: 3px;
-    }
-
-    .calendar-grid:not(.one-day) .day-cell>span {
-        width: 100%;
-    }
-
-    /* The status classes carry the colour, so the dot stays readable as
-     approved, pending or rejected. */
-    .calendar-grid:not(.one-day) .day-cell .event-card {
-        width: 7px;
-        height: 7px;
-        padding: 0;
-        border-radius: 50%;
-        font-size: 0;
-        line-height: 0;
-        overflow: hidden;
-    }
-
-    .calendar-grid:not(.one-day) .day-cell .event-card * {
-        display: none;
-    }
-
-    .view-toggle {
-        flex-wrap: wrap;
-    }
-}
-
-/* ── Day view ──
-   One day, so one column. Seven columns left six of them empty and dropped
-   the day under "Mon" whatever weekday it was; renderCalendar() writes the
-   real weekday into the single header instead. */
-.calendar-grid.one-day {
-    grid-template-columns: minmax(0, 1fr);
-}
-
-.calendar-grid.one-day .day-cell {
-    min-height: 220px;
-}
-
-/* ── The request detail dialog ──
-   The phone cannot show a four-column row, and the notes were never in the
-   table at all beyond a truncated sub-line, so the whole request opens here
-   instead - and the decision is taken here too, in front of the notes that
-   inform it. Built on the account popup's shell so the page has one dialog
-   look. Reachable at every width; the kebab that opens it is phone-only. */
-.req-box {
-    max-width: 520px;
-    max-height: 88vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.req-body {
-    padding: 22px 24px;
-    overflow-y: auto;
-}
-
-.req-topic {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 10px;
-}
-
-.req-meta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin: 18px 0;
-    padding: 18px 0;
-    border-top: 1px solid #eef1f5;
-    border-bottom: 1px solid #eef1f5;
-}
-
-.req-meta span {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 4px;
-}
-
-.req-meta strong {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-}
-
-.req-notes-label {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    color: var(--muted);
     margin-bottom: 6px;
+    border-bottom: 1px solid #eef1f5;
 }
 
-.req-notes {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #475467;
-    white-space: pre-wrap;
-}
-
-.req-foot {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    padding: 16px 24px 20px;
-    border-top: 1px solid #eef1f5;
-}
-
-.req-foot button {
-    padding: 11px 18px;
-    border-radius: 10px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.req-decline {
-    border: 1px solid #f0d2d4;
-    background: #fff;
-    color: var(--brand);
-}
-
-.req-decline:hover {
-    background: #fff5f5;
-}
-
-.req-approve {
-    border: none;
-    background: var(--nav-active);
-    color: #fff;
-}
-
-.req-approve:hover {
-    background: #2a2f5c;
-}
-
-.req-foot[hidden] {
-    display: none;
-}
-
-/* The kebab that opens it. In the markup on every screen; the phone rules
-   below decide which of it and the inline buttons is on show. */
-.row-kebab {
-    display: none;
-}
-
-/* The topic and the date line have to be allowed to wrap, or a long one
-   pushes the status badge off the side of the card. */
-.request-item>div {
-    flex: 1;
-    min-width: 0;
-}
-
-/* ── The panels below the grid, on a phone ────────────────────────────────
-   The Approvals Hub is a four-column table that cannot survive 390px. It
-   keeps the two columns that identify the request - the meeting and who
-   asked for it - and the rest moves behind a kebab, which is the same shape
-   the Forms list uses. Everything dropped here is in the dialog.
-
-   Several rules name .card to outrank a .wz-tablewrap rule in shell.css,
-   which is loaded after this stylesheet and would otherwise win the tie. */
-
-@media (max-width: 600px) {
-
-    /* 24px of card padding either side is 48px the seven-column month grid
-     could be using. */
-    .card {
-        padding: 16px;
-        margin-bottom: 22px;
-    }
-
-    /* ── Approvals Hub: meeting, requester, kebab ── */
-
-    /* Date and time. Both are in the dialog, and neither tells you which
-     request the row is. */
-    .card .data-table th:nth-child(3),
-    .card .data-table td:nth-child(3):not(.empty-cell) {
-        display: none;
-    }
-
-    /* "Only the name and the client": the notes under the topic and the
-     company under the requester are the full data, not the label. */
-    .card .data-table td:nth-child(1) .sub-cell,
-    .card .data-table td:nth-child(2) .sub-cell,
-    .card .data-table .who-avatar {
-        display: none;
-    }
-
-    /* Fixed layout, so the columns are the widths set here rather than whatever
-     the longest meeting name asks for. Without it a long name takes the space
-     it wants and the kebab ends up pushed against the requester instead of at
-     the edge of the card - and text-overflow has nothing to overflow. */
-    .card .data-table {
-        table-layout: fixed;
-    }
-
-    .card .data-table th:nth-child(1) {
-        width: 54%;
-    }
-
-    .card .data-table th:nth-child(2) {
-        width: auto;
-    }
-
-    .card .data-table th,
-    .card .data-table td {
-        white-space: nowrap;
-        padding-right: 10px;
-    }
-
-    /* Cut rather than wrap, for the same reason as the two lists below: the
-     whole name is in the dialog the kebab opens. */
-    .card .data-table .primary-cell,
-    .card .data-table .who strong {
-        display: block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    /* .who is a flex row, so the block holding the name needs this before it
-     will shrink far enough to overflow. */
-    .card .data-table .who>div {
-        min-width: 0;
-    }
-
-    /* Hard against the right edge of the card. The cell is only as wide as the
-     button, but a table can still hand it a few spare pixels. */
-    .card .data-table td:last-child,
-    .card .data-table th:last-child {
-        width: 44px;
-        padding-right: 0;
-        text-align: right;
-    }
-
-    /* The inline circles are replaced by the kebab: two 30px targets and a
-     status badge do not fit beside two columns of text. */
-    .card .data-table .row-actions,
-    .card .data-table td:last-child .badge {
-        display: none;
-    }
-
-    .card .data-table .row-kebab {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 36px;
-        height: 36px;
-        padding: 0;
-        border: 1px solid #dfe3ea;
-        border-radius: 9px;
-        background: #fff;
-        color: var(--muted);
-        cursor: pointer;
-    }
-
-    .row-kebab svg {
-        width: 18px;
-        height: 18px;
-    }
-
-    .req-meta {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .req-foot {
-        flex-wrap: wrap;
-    }
-
-    .req-foot button {
-        flex: 1;
-        min-width: 120px;
-    }
-
-    /* ── Daily Schedule and Your requests ──
-     Down to the meeting and the client. Everything the desktop row also
-     carries - the time, the status badge, the second name, the date it was
-     requested for - is marked .wide-only in the markup and comes off here,
-     and the eye that opens the whole record takes its place. */
-    .wide-only {
-        display: none;
-    }
-
-    .eye-btn {
-        display: flex;
-    }
-
-    /* A meeting name can be a sentence, and wrapping it to three lines would
-     push the eye out of line with the row above. Cut it instead - the whole
-     title is in the dialog the eye opens. min-width:0 on .schedule-info and
-     on .request-item > div is what lets the overflow happen at all. */
-    .schedule-info h4,
-    .schedule-info p,
-    .request-item h4,
-    .request-item p {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    /* One line of text and a button, so no stacking is needed - it only was
-     while the row also carried a date, a time and a status badge. */
-    .request-item {
-        padding: 14px;
-    }
-
-    .schedule-row {
-        gap: 12px;
-    }
-
-    /* 16px stops iOS from zooming in when a field is tapped */
-    .request-form input,
-    .request-form select,
-    .request-form textarea {
-        font-size: 16px;
-    }
-}
-
-
-
-
-/* Mobile table layout */
-@media (max-width: 600px) {
-    .card .wz-tablewrap {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden !important;
-    }
-
-    .card .data-table {
-        width: 100%;
-        max-width: 100%;
-        table-layout: fixed;
-    }
-
-    .card .data-table th,
-    .card .data-table td {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .card .data-table th:nth-child(1) {
-        width: 54%;
-    }
-
-    .card .data-table th:nth-child(2) {
-        width: auto;
-    }
-
-    .card .data-table th:last-child,
-    .card .data-table td:last-child {
-        width: 44px;
-        padding-right: 0;
-    }
-}
-
-
-
-
-/* Calendar polish — inspired by the W ZONE calendar concept */
-
-/* Calendar panel */
-.calendar-grid {
-    border: 1px solid #e9ecf5;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #fff;
-}
-
-/* Weekday headers */
-.day-header {
-    background: #fafbff;
-    color: #858ba3;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    padding: 13px 4px;
-    border-color: #e9ecf5;
-}
-
-/* Calendar cells */
-.day-cell {
-    min-height: 112px;
-    padding: 9px;
-    background: #fff;
-    border-color: #e9ecf5;
-    transition: background 0.16s ease, box-shadow 0.16s ease;
-}
-
-.day-cell:hover {
-    background: #fafaff;
-}
-
-/* Days outside the current month */
-.day-cell.other-month {
-    background: #fbfcfe;
-    color: #b9bfd0;
-}
-
-/* Today */
-.day-cell.today-cell {
-    background: #f8faff;
-}
-
-.day-cell.today-cell .day-number {
-    background: #3984f7;
-    color: #fff;
-    border-radius: 8px;
-}
-
-/* Selected day */
-.day-cell.selected-cell {
-    background: #f6f4ff;
-    box-shadow: inset 0 0 0 2px #6d5ce8;
-    position: relative;
-    z-index: 1;
-}
-
-.day-cell.selected-cell .day-number {
-    background: #6d5ce8;
-    color: #fff;
-    border-radius: 8px;
-}
-
-/* Appointment cards inside the calendar */
-.event-card {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    margin-top: 5px;
-    padding: 5px 7px;
-    border-radius: 6px;
-    border-left: 3px solid transparent;
-    font-size: 10px;
-    font-weight: 700;
-    transition: opacity 0.16s ease;
-}
-
-.event-card:hover {
-    opacity: 0.82;
-}
-
-/* Approved appointments */
-.event-card.approved {
-    background: #e5f7f0;
-    color: #16866a;
-    border-left-color: #16866a;
-}
-
-/* Pending appointments */
-.event-card.pending {
-    background: #fff4dc;
-    color: #b7791f;
-    border-left-color: #e3a33d;
-}
-
-/* Rejected appointments */
-.event-card.rejected {
-    background: #fff0f2;
-    color: #d34f67;
-    border-left-color: #d34f67;
-}
-
-/* Additional appointments indicator */
-.more-events {
-    margin: 6px 0 0 3px;
-    color: #6d5ce8;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-/* Calendar navigation buttons */
-.nav-arrow,
-.btn-today {
-    border-radius: 10px;
-    transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.nav-arrow:hover,
-.btn-today:hover {
-    background: #efedff;
-    border-color: #dcd7ff;
-    color: #6d5ce8;
-}
-
-/* Selected-day schedule */
-.schedule-list {
-    border-color: #e9ecf5;
-    border-radius: 14px;
-    overflow: hidden;
-}
-
-.schedule-row {
-    transition: background 0.16s ease;
-}
-
-.schedule-row:hover {
-    background: #fafbff;
-}
-
-.schedule-date,
-.schedule-time {
-    color: #6d5ce8;
-}
-
-/* Calendar and schedule responsive sizing */
-@media (max-width: 950px) {
-    .day-cell {
-        min-height: 88px;
-        padding: 7px 5px;
-    }
-
-    .event-card {
-        padding: 4px 5px;
-        font-size: 9px;
-    }
-}
-
-@media (max-width: 600px) {
-    .day-cell {
-        min-height: 58px;
-        padding: 5px 2px;
-        text-align: center;
-    }
-
-    .event-card {
-        display: inline-block;
-        width: 6px;
-        height: 6px;
-        padding: 0;
-        margin: 3px 1px 0;
-        border: 0;
-        border-radius: 50%;
-        font-size: 0;
-        vertical-align: middle;
-    }
-
-    .event-card.approved {
-        background: #16866a;
-    }
-
-    .event-card.pending {
-        background: #e3a33d;
-    }
-
-    .event-card.rejected {
-        background: #d34f67;
-    }
-
-    .day-cell.selected-cell {
-        border-radius: 9px;
-    }
-
-    .more-events {
-        display: none;
-    }
-}
-
-
-
-/* Calendar navigation buttons — W ZONE application theme */
-.nav-arrow,
-.btn-today {
-    background: var(--primary-color, transparent);
-    color: var(--text-color, inherit);
-    border: 1px solid var(--border-color, currentColor);
-    border-radius: 8px;
-    font: inherit;
-    cursor: pointer;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease;
-}
-
-/* Hover state */
-.nav-arrow:hover,
-.btn-today:hover {
-    background: var(--primary-hover, var(--primary-color, rgba(128, 128, 128, 0.12)));
-    color: var(--text-color, inherit);
-}
-
-/* Keyboard accessibility */
-.nav-arrow:focus-visible,
-.btn-today:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-}
-
-/* Hide Today when the calendar is already on today's date */
-.btn-today[hidden] {
-    display: none !important;
-}
-
-
-/* Calendar day cells */
-.day-cell {
-    border-color: #e2e8f0;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-/* Selected day — subtle blue-gray highlight */
-.day-cell.selected-cell {
-    background-color: #e8eef5;
-    border-color: #64748b;
-    box-shadow: inset 0 0 0 1px #64748b;
-    position: relative;
-}
-
-/* Selected day number */
-.day-cell.selected-cell .day-number {
-    background-color: #334155;
-    color: #ffffff;
-    border-radius: 6px;
-    padding: 3px 7px;
-}
-
-/* Today's date — distinct but subtle */
-.day-cell.today-cell:not(.selected-cell) {
-    background-color: #f1f5f9;
-    border-color: #94a3b8;
-}
-
-/* Hover without overpowering the selected day */
-.day-cell:not(.selected-cell):hover {
-    background-color: #f8fafc;
-    border-color: #cbd5e1;
-}
-
-
-/* Calendar navigation toolbar */
 .cal-controls {
     display: flex;
     align-items: center;
@@ -1806,7 +415,14 @@ select.client-filter {
     min-width: 0;
 }
 
-/* Previous, next and Today buttons */
+.cal-month {
+    min-width: 150px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+}
+
 .nav-arrow,
 .btn-today {
     display: inline-flex;
@@ -1816,96 +432,229 @@ select.client-filter {
     min-height: 40px;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
-    background: #ffffff;
+    background: #fff;
     color: #334155;
     font-size: 14px;
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
     transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        box-shadow 0.2s ease;
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
 }
 
-/* Month navigation buttons */
 .nav-arrow {
     width: 40px;
     padding: 0;
 }
 
-/* Today button */
 .btn-today {
     padding: 0 16px;
-    background: #334155;
     border-color: #334155;
-    color: #ffffff;
+    background: #334155;
+    color: #fff;
 }
 
-/* Hover states */
 .nav-arrow:hover {
-    background: #f1f5f9;
     border-color: #94a3b8;
+    background: #f1f5f9;
     color: #1e293b;
 }
 
 .btn-today:hover {
-    background: #1e293b;
     border-color: #1e293b;
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    background: #1e293b;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .15);
 }
 
-/* Keyboard focus */
 .nav-arrow:focus-visible,
 .btn-today:focus-visible {
     outline: 2px solid #64748b;
     outline-offset: 2px;
 }
 
-/* Keep Today hidden when it isn't needed */
 .btn-today[hidden] {
     display: none !important;
 }
 
-/* Mobile toolbar */
-@media (max-width: 600px) {
-    .cal-controls {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 6px;
-        width: auto;
-    }
+/* ================================
+   Calendar Grid
+================================ */
 
-    .nav-arrow {
-        width: 36px;
-        min-width: 36px;
-        min-height: 36px;
-    }
-
-    .btn-today {
-        min-height: 36px;
-        padding: 0 12px;
-        font-size: 13px;
-        white-space: nowrap;
-    }
+.panel:has(#calendarGrid) {
+    padding: 12px;
 }
 
+.panel:has(#calendarGrid) .panel-head {
+    padding: 8px 8px 12px;
+    margin-bottom: 8px;
+}
 
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    overflow: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+}
 
+.calendar-grid>* {
+    margin: 0 !important;
+}
 
-/* Calendar footer and status color guide */
-.calendar-footer {
+.day-header {
+    padding: 13px 4px;
+    border-right: 1px solid #e9ecf5;
+    border-bottom: 1px solid #e9ecf5;
+    background: #fafbff;
+    color: #858ba3;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.day-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 9px;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.day-cell:not(.selected-cell):hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.day-cell.other-month {
+    background: #fbfcfe;
+    color: #b9bfd0;
+    cursor: default;
+}
+
+.day-cell.today-cell:not(.selected-cell) {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+}
+
+.day-cell.today-cell .day-number {
+    border-radius: 8px;
+    background: #3984f7;
+    color: #fff;
+}
+
+.day-cell.selected-cell {
+    position: relative;
+    z-index: 1;
+    border-color: #64748b;
+    border-radius: 9px;
+    background: #e8eef5;
+    box-shadow: inset 0 0 0 1px #64748b;
+}
+
+.day-cell.selected-cell .day-number {
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #334155;
+    color: #fff;
+}
+
+/* ================================
+   Calendar Events
+================================ */
+
+.event-card {
+    display: block;
+    overflow: hidden;
+    min-width: 0;
+    margin-top: 5px;
+    padding: 5px 7px;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: opacity .16s ease;
+}
+
+.event-card:hover {
+    opacity: .82;
+}
+
+.event-card .ev-line {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.event-card.approved {
+    border-left-color: #16866a;
+    background: #e5f7f0;
+    color: #16866a;
+}
+
+.event-card.pending {
+    border-left-color: #e3a33d;
+    background: #fff4dc;
+    color: #b7791f;
+}
+
+.event-card.rejected {
+    border-left-color: #d34f67;
+    background: #fff0f2;
+    color: #d34f67;
+}
+
+.more-events {
+    padding: 0 2px;
+    margin: 6px 0 0 3px;
+    color: #6d5ce8;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.more-events:hover {
+    color: var(--text);
+}
+
+/* ================================
+   Calendar Footer
+================================ */
+
+.panel:has(#calendarGrid) .calendar-footer {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    margin-top: 18px;
-    padding: 12px 0 4px;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 4px 0 0;
+    margin-top: 6px;
 }
 
 .calendar-color-guide {
@@ -1913,22 +662,22 @@ select.client-filter {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 8px 14px;
 }
 
 .calendar-color-guide span {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-size: 13px;
     color: var(--text-secondary, #64748b);
+    font-size: 11px;
 }
 
 .status-dot {
     display: inline-block;
+    flex-shrink: 0;
     width: 9px;
     height: 9px;
-    flex-shrink: 0;
     border-radius: 50%;
 }
 
@@ -1948,57 +697,102 @@ select.client-filter {
     background-color: #a78bfa;
 }
 
-/* Calendar toolbar layout */
-.cal-head {
+.panel:has(#calendarGrid) .calendar-bottom-actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.cal-controls {
-    display: flex;
-    align-items: center;
+    justify-content: center;
+    flex: none;
     gap: 14px;
+    width: 100%;
+    margin: 0;
 }
 
-.cal-month {
-    min-width: 150px;
-    text-align: center;
+.calendar-bottom-actions .btn-today {
+    min-height: 30px;
+    padding: 5px 12px;
 }
 
-@media (max-width: 600px) {
-    .calendar-color-guide {
-        gap: 10px 14px;
-    }
+/* ================================
+   Date Picker
+================================ */
 
-    .calendar-color-guide span {
-        font-size: 12px;
-    }
-
-    .cal-head {
-        align-items: stretch;
-    }
-
-    .cal-controls {
-        justify-content: space-between;
-        width: 100%;
-        gap: 8px;
-    }
-
-    .cal-month {
-        min-width: 0;
-    }
-
-    .btn-today {
-        align-self: center;
-    }
+.date-picker-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    gap: 10px;
+    width: auto;
+    padding: 0;
+    background: transparent;
 }
 
+.date-picker-wrapper label {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
 
+.date-picker-wrapper input {
+    width: 170px;
+    min-width: 170px;
+    height: 42px;
+    padding: 0 12px;
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-size: 14px;
+}
 
-/* Calendar date picker button */
+.date-picker-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    gap: 10px;
+    min-width: 130px;
+    min-height: 40px;
+    padding: 0 16px !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    background: #334155 !important;
+    color: #fff !important;
+    font: inherit;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.date-picker-trigger:hover {
+    border-color: #1e293b !important;
+    background: #1e293b !important;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .15);
+}
+
+.date-picker-trigger:focus-visible {
+    outline: 2px solid #64748b;
+    outline-offset: 2px;
+}
+
+.date-picker-icon {
+    color: #fff !important;
+    font-size: 17px;
+}
+
 #datePickerBtn {
     display: inline-flex;
     align-items: center;
@@ -2010,11 +804,10 @@ select.client-filter {
     border-radius: 10px;
     background: var(--card-bg, #fff);
     color: var(--text-primary, #1e293b);
-    font: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color .2s ease, border-color .2s ease;
 }
 
 #datePickerBtn::before {
@@ -2040,38 +833,6 @@ select.client-filter {
     pointer-events: none;
 }
 
-
-/* Custom date picker */
-.date-picker-wrapper {
-    position: relative;
-}
-
-.date-picker-trigger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 42px;
-    padding: 0 16px;
-    border: 1px solid var(--border-color, #e2e8f0);
-    border-radius: 10px;
-    background: var(--card-bg, #fff);
-    color: var(--text-primary, #1e293b);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.date-picker-trigger:hover {
-    border-color: var(--primary, #6366f1);
-}
-
-.date-picker-icon {
-    font-size: 17px;
-}
-
 .custom-date-picker {
     position: absolute;
     top: calc(100% + 10px);
@@ -2079,11 +840,11 @@ select.client-filter {
     z-index: 1000;
     width: 290px;
     padding: 16px;
-    border: 1px solid var(--border-color, #e2e8f0);
+    border: 1px solid #cbd5e1;
     border-radius: 14px;
-    background: var(--card-bg, #fff);
-    color: var(--text-primary, #1e293b);
-    box-shadow: 0 12px 35px rgb(15 23 42 / 14%);
+    background: #fff;
+    color: #334155;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .12);
 }
 
 .custom-date-picker[hidden] {
@@ -2096,6 +857,7 @@ select.client-filter {
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 16px;
+    color: #334155;
     font-size: 14px;
     font-weight: 700;
 }
@@ -2103,12 +865,19 @@ select.client-filter {
 .date-picker-nav {
     width: 32px;
     height: 32px;
-    border: 1px solid var(--border-color, #e2e8f0);
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: transparent;
-    color: inherit;
+    background: #f1f5f9;
+    color: #334155;
     font-size: 22px;
     cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.date-picker-nav:hover {
+    border-color: #334155;
+    background: #334155;
+    color: #fff;
 }
 
 .date-picker-direct {
@@ -2118,15 +887,25 @@ select.client-filter {
 }
 
 .date-picker-direct input {
-    min-width: 0;
     width: 100%;
+    min-width: 0;
     padding: 9px;
-    border: 1px solid var(--border-color, #e2e8f0);
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: transparent;
-    color: inherit;
+    background: #fff;
+    color: #334155;
     font: inherit;
     font-size: 12px;
+}
+
+.date-picker-direct input::placeholder {
+    color: #94a3b8;
+}
+
+.date-picker-direct input:focus {
+    border-color: #64748b;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, .15);
 }
 
 .date-picker-direct button,
@@ -2134,11 +913,16 @@ select.client-filter {
     padding: 8px 12px;
     border: 0;
     border-radius: 8px;
-    background: var(--primary, #6366f1);
+    background: #334155;
     color: #fff;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+}
+
+.date-picker-direct button:hover,
+.custom-date-picker-footer button:hover {
+    background: #1e293b;
 }
 
 .custom-date-picker-weekdays,
@@ -2151,7 +935,7 @@ select.client-filter {
 
 .custom-date-picker-weekdays {
     margin-bottom: 8px;
-    color: var(--text-secondary, #64748b);
+    color: #64748b;
     font-size: 11px;
     font-weight: 600;
 }
@@ -2163,27 +947,37 @@ select.client-filter {
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
-    color: inherit;
+    color: #334155;
     font: inherit;
     font-size: 12px;
     cursor: pointer;
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
 }
 
 .custom-date-picker-grid button:hover {
-    background: var(--hover-bg, #f1f5f9);
+    border-color: #cbd5e1;
+    background: #e2e8f0;
+    color: #1e293b;
 }
 
 .custom-date-picker-grid button.selected {
-    background: var(--primary, #6366f1);
+    border-color: #334155;
+    background: #334155;
     color: #fff;
+    font-weight: 700;
 }
 
 .custom-date-picker-grid button.today {
-    border-color: var(--primary, #6366f1);
+    border-color: #64748b;
+    font-weight: 700;
 }
 
 .custom-date-picker-grid button.other-month {
-    opacity: 0.4;
+    color: #94a3b8;
+    opacity: .4;
 }
 
 .custom-date-picker-footer {
@@ -2192,246 +986,1062 @@ select.client-filter {
     margin-top: 14px;
 }
 
-@media (max-width: 480px) {
+#goToDateBtn {
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #334155;
+    color: #fff;
+    transition: background-color .2s ease;
+}
+
+#goToDateBtn:hover {
+    border-color: #1e293b;
+    background: #1e293b;
+}
+
+#customDatePickerToday {
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #334155;
+    color: #fff;
+    transition: background-color .2s ease;
+}
+
+#customDatePickerToday:hover {
+    border-color: #1e293b;
+    background: #1e293b;
+}
+
+/* ================================
+   View Toggle
+================================ */
+
+.view-toggle {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    padding: 4px;
+    border-radius: 9px;
+    background: #f2f4f7;
+}
+
+.view-btn {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #667085;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.view-btn.active {
+    background: #fff;
+    color: #101828;
+    box-shadow: 0 2px 4px rgba(16, 24, 40, .06);
+}
+
+/* ================================
+   Section Headers
+================================ */
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.section-head h3 {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.section-sub {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-link {
+    border: none;
+    background: none;
+    color: var(--nav-active);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.section-link:hover {
+    text-decoration: underline;
+}
+
+/* ================================
+   Daily Schedule
+================================ */
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 28px 26px;
+    border-color: #e9ecf5;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid #f1f3f7;
+    transition: background .16s ease;
+}
+
+.schedule-row:first-child {
+    border-top: none;
+}
+
+.schedule-row:hover {
+    background: #fafbff;
+}
+
+.schedule-date {
+    flex: none;
+    width: 46px;
+    padding: 6px 0;
+    border-radius: 10px;
+    background: #f6f7fb;
+    color: #6d5ce8;
+    text-align: center;
+}
+
+.schedule-date .m {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.schedule-date .d {
+    display: block;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.schedule-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.schedule-info h4 {
+    margin-bottom: 3px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.schedule-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.schedule-time {
+    flex: none;
+    color: #6d5ce8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ================================
+   Data Tables
+================================ */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    padding: 0 12px 10px 0;
+    border-bottom: 1px solid #eef1f5;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.data-table td {
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid #f1f3f7;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table .primary-cell {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.data-table .sub-cell {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.data-table .empty-cell {
+    padding: 22px 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ================================
+   Requester
+================================ */
+
+.who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.who-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #dce3ff;
+    color: #3745a4;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.who strong {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ================================
+   Row Actions
+================================ */
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    cursor: pointer;
+}
+
+.icon-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.icon-btn:hover {
+    background: #f6f7f9;
+}
+
+.icon-btn.confirm {
+    border-color: var(--nav-active);
+    background: var(--nav-active);
+    color: #fff;
+}
+
+.icon-btn.confirm:hover {
+    background: #2a2f5c;
+}
+
+.icon-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.eye-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: #475467;
+    cursor: pointer;
+}
+
+.eye-btn:hover {
+    background: #f6f7f9;
+}
+
+.eye-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ================================
+   Requests
+================================ */
+
+.request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.request-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.request-item>div {
+    flex: 1;
+    min-width: 0;
+}
+
+.request-item h4 {
+    margin-bottom: 3px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.request-item p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ================================
+   Pagination
+================================ */
+
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.pager[hidden] {
+    display: none;
+}
+
+.pager-info {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pager-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pager button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #dfe3ea;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) {
+    background: #f6f7f9;
+}
+
+.pager button.current {
+    border-color: var(--nav-active);
+    background: var(--nav-active);
+    color: #fff;
+}
+
+.pager button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* ================================
+   Request Form
+================================ */
+
+.request-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.request-form .full {
+    grid-column: 1 / -1;
+}
+
+.request-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.request-form input,
+.request-form select,
+.request-form textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dfe3ea;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.request-form input:focus,
+.request-form select:focus,
+.request-form textarea:focus {
+    border-color: var(--nav-active);
+}
+
+.request-form textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.form-status {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-status.error {
+    color: var(--brand);
+}
+
+.form-status.ok {
+    color: #17803d;
+}
+
+/* ================================
+   Request Details Dialog
+================================ */
+
+.req-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+    max-height: 88vh;
+}
+
+.req-body {
+    overflow-y: auto;
+    padding: 22px 24px;
+}
+
+.req-topic {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.req-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px 0;
+    margin: 18px 0;
+    border-top: 1px solid #eef1f5;
+    border-bottom: 1px solid #eef1f5;
+}
+
+.req-meta span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.req-meta strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.req-notes-label {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.req-notes {
+    color: #475467;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.req-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px 20px;
+    border-top: 1px solid #eef1f5;
+}
+
+.req-foot button {
+    padding: 11px 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.req-foot[hidden] {
+    display: none;
+}
+
+.req-decline {
+    border: 1px solid #f0d2d4;
+    background: #fff;
+    color: var(--brand);
+}
+
+.req-decline:hover {
+    background: #fff5f5;
+}
+
+.req-approve {
+    border: none;
+    background: var(--nav-active);
+    color: #fff;
+}
+
+.req-approve:hover {
+    background: #2a2f5c;
+}
+
+.row-kebab {
+    display: none;
+}
+
+/* ================================
+   Select Dropdown Arrow
+================================ */
+
+select,
+.panel-body select,
+.assignment-box select,
+select.client-filter {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px;
+}
+
+/* ================================
+   Day View
+================================ */
+
+.calendar-grid.one-day {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.calendar-grid.one-day .day-cell {
+    min-height: 220px;
+}
+
+/* ================================
+   Responsive: Tablet
+================================ */
+
+@media (max-width: 950px) {
+
+    .admin-content {
+        padding: 24px 18px;
+    }
+
+    .side-head {
+        display: none;
+    }
+
+    .panel {
+        overflow-x: auto;
+    }
+
+    .panel-head,
+    .cal-head,
+    .schedule-list {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .calendar-grid {
+        min-width: 560px;
+    }
+
+    .day-cell {
+        min-height: 88px;
+        padding: 7px 5px;
+    }
+
+    .event-card {
+        padding: 4px 5px;
+        font-size: 9px;
+    }
+
+    .date-picker-wrapper {
+        gap: 10px;
+    }
+
+    .date-picker-wrapper input {
+        width: 145px;
+        min-width: 0;
+    }
+}
+
+/* ================================
+   Responsive: Mobile
+================================ */
+
+@media (max-width: 600px) {
+
+    /* Layout */
+
+    .admin-content {
+        padding: 24px 18px;
+    }
+
+    .card {
+        padding: 16px;
+        margin-bottom: 22px;
+    }
+
+    .panel {
+        margin-bottom: 22px;
+    }
+
+    .page-head {
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .request-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Calendar */
+
+    .panel:has(#calendarGrid) {
+        padding: 8px;
+    }
+
+    .panel:has(#calendarGrid) .calendar-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .panel:has(#calendarGrid) .calendar-color-guide {
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 8px 12px !important;
+    }
+
+    .panel:has(#calendarGrid) .calendar-color-guide span {
+        font-size: 12px;
+    }
+
+    .panel:has(#calendarGrid) .calendar-bottom-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .panel:has(#calendarGrid) .date-picker-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .panel:has(#calendarGrid) .date-picker-trigger,
+    .panel:has(#calendarGrid) .calendar-bottom-actions .btn-today {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .panel:has(#calendarGrid) .date-picker-wrapper input {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+    }
+
+    .cal-head {
+        align-items: stretch;
+    }
+
+    .cal-controls {
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .cal-month {
+        min-width: 0;
+    }
+
+    .nav-arrow {
+        width: 36px;
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .btn-today {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .calendar-grid {
+        min-width: 0;
+        gap: 1px !important;
+        margin: 0 !important;
+    }
+
+    .day-header {
+        padding: 8px 2px;
+        font-size: 10px;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 3px;
+        min-height: 58px;
+        padding: 5px 2px;
+        text-align: center;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell>span {
+        width: 100%;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card {
+        display: inline-block;
+        overflow: hidden;
+        width: 6px;
+        height: 6px;
+        padding: 0;
+        margin: 3px 1px 0;
+        border: 0;
+        border-radius: 50%;
+        font-size: 0;
+        line-height: 0;
+        vertical-align: middle;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card * {
+        display: none;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card.approved {
+        background: #16866a;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card.pending {
+        background: #e3a33d;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card.rejected {
+        background: #d34f67;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .more-events {
+        display: none;
+    }
+
+    .calendar-grid.one-day .day-cell {
+        min-height: 220px;
+    }
+
+    .view-toggle {
+        flex-wrap: wrap;
+    }
+
+    /* Data tables */
+
+    .card .wz-tablewrap {
+        overflow-x: hidden !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .card .data-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+    }
+
+    .card .data-table th,
+    .card .data-table td {
+        min-width: 0;
+        overflow: hidden;
+        padding-right: 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .card .data-table th:nth-child(1) {
+        width: 54%;
+    }
+
+    .card .data-table th:nth-child(2) {
+        width: auto;
+    }
+
+    .card .data-table th:nth-child(3),
+    .card .data-table td:nth-child(3):not(.empty-cell) {
+        display: none;
+    }
+
+    .card .data-table td:nth-child(1) .sub-cell,
+    .card .data-table td:nth-child(2) .sub-cell,
+    .card .data-table .who-avatar {
+        display: none;
+    }
+
+    .card .data-table .primary-cell,
+    .card .data-table .who strong {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .card .data-table .who>div {
+        min-width: 0;
+    }
+
+    .card .data-table th:last-child,
+    .card .data-table td:last-child {
+        width: 44px;
+        padding-right: 0;
+        text-align: right;
+    }
+
+    .card .data-table .row-actions,
+    .card .data-table td:last-child .badge {
+        display: none;
+    }
+
+    .card .data-table .row-kebab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 1px solid #dfe3ea;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--muted);
+        cursor: pointer;
+    }
+
+    .row-kebab svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Schedule & Requests */
+
+    .wide-only {
+        display: none;
+    }
+
+    .eye-btn {
+        display: flex;
+    }
+
+    .schedule-row {
+        gap: 12px;
+    }
+
+    .schedule-info h4,
+    .schedule-info p,
+    .request-item h4,
+    .request-item p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .request-item {
+        padding: 14px;
+    }
+
+    /* Request dialog */
+
+    .req-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .req-foot {
+        flex-wrap: wrap;
+    }
+
+    .req-foot button {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    /* Request form */
+
+    .request-form input,
+    .request-form select,
+    .request-form textarea {
+        font-size: 16px;
+    }
+
+    /* Date picker */
+
     .custom-date-picker {
         right: auto;
         left: 0;
         width: min(290px, calc(100vw - 40px));
     }
-}
 
-
-/* Compact calendar layout */
-.panel:has(#calendarGrid) {
-    padding: 12px !important;
-}
-
-.panel:has(#calendarGrid) .panel-head {
-    margin-bottom: 8px !important;
-}
-
-.cal-head {
-    margin-bottom: 6px !important;
-    padding: 0 !important;
-}
-
-.calendar-grid {
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 2px !important;
-}
-
-.calendar-grid>* {
-    margin: 0 !important;
-}
-
-.calendar-footer {
-    margin-top: 6px !important;
-    padding: 4px 0 0 !important;
-    gap: 4px !important;
-}
-
-.calendar-color-guide {
-    gap: 8px 14px !important;
-}
-
-.calendar-color-guide span {
-    font-size: 11px !important;
-}
-
-.calendar-bottom-actions {
-    display: flex;
-    justify-content: center;
-    margin-top: 6px;
-    padding: 0;
-}
-
-.calendar-bottom-actions .btn-today {
-    padding: 5px 12px;
-    min-height: 30px;
-}
-
-@media (max-width: 600px) {
-    .panel:has(#calendarGrid) {
-        padding: 8px !important;
+    .date-picker-wrapper {
+        width: 100%;
+        justify-content: space-between;
     }
 
-    .calendar-grid {
-        gap: 1px !important;
+    .date-picker-wrapper label {
+        font-size: 14px;
+    }
+
+    .date-picker-wrapper input {
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        font-size: 14px;
     }
 
     .calendar-color-guide {
-        gap: 6px 10px !important;
+        gap: 12px 16px;
+        width: 100%;
+    }
+
+    .calendar-bottom-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .date-picker-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .btn-today {
+        width: 100%;
+        min-height: 44px;
+        margin: 0;
     }
 }
 
+/* ================================
+   Responsive: Small Phones
+================================ */
 
-/* Remove extra horizontal padding from calendar card */
-.panel:has(#calendarGrid) {
-    padding-left: 4px !important;
-    padding-right: 4px !important;
+@media (max-width: 380px) {
+
+    .calendar-color-guide {
+        gap: 10px 12px;
+    }
+
+    .calendar-color-guide span {
+        font-size: 12px;
+    }
 }
 
-.panel:has(#calendarGrid) .panel-head {
-    padding-left: 8px;
-    padding-right: 8px;
-}
+/* ================================
+   Responsive: Date Picker
+================================ */
 
-.panel:has(#calendarGrid) .cal-head,
-.panel:has(#calendarGrid) .calendar-grid,
-.panel:has(#calendarGrid) .calendar-footer,
-.panel:has(#calendarGrid) .calendar-bottom-actions {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    width: 100%;
-    box-sizing: border-box;
-}
+@media (max-width: 480px) {
 
-/* Choose Date button — match Today */
-.date-picker-trigger {
-    background: #334155 !important;
-    border: 1px solid #334155 !important;
-    color: #ffffff !important;
-    border-radius: 8px !important;
-    padding: 5px 12px !important;
-    min-height: 30px !important;
-    font: inherit;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    transition: background-color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.date-picker-trigger:hover {
-    background: #1e293b !important;
-    border-color: #1e293b !important;
-    color: #ffffff !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
-}
-
-.date-picker-trigger:focus-visible {
-    outline: 2px solid #64748b;
-    outline-offset: 2px;
-}
-
-.date-picker-icon {
-    color: #ffffff !important;
-}
-
-
-/* Date Picker — Calendar Colors */
-.custom-date-picker {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #334155;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
-}
-
-/* Month Header */
-.custom-date-picker-head {
-    color: #334155;
-}
-
-.date-picker-nav {
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    color: #334155;
-    border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.date-picker-nav:hover {
-    background: #334155;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-/* Date Search Input */
-.date-picker-direct input {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    color: #334155;
-}
-
-.date-picker-direct input::placeholder {
-    color: #94a3b8;
-}
-
-.date-picker-direct input:focus {
-    border-color: #64748b;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.15);
-}
-
-/* Go Button */
-#goToDateBtn {
-    background: #334155;
-    border: 1px solid #334155;
-    color: #ffffff;
-    border-radius: 8px;
-    transition: background-color 0.2s ease;
-}
-
-#goToDateBtn:hover {
-    background: #1e293b;
-    border-color: #1e293b;
-}
-
-/* Weekday Labels */
-.custom-date-picker-weekdays {
-    color: #64748b;
-}
-
-/* Calendar Day Buttons */
-.custom-date-picker-grid button {
-    background: transparent;
-    border: 1px solid transparent;
-    color: #334155;
-    border-radius: 8px;
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
-}
-
-.custom-date-picker-grid button:hover {
-    background: #e2e8f0;
-    border-color: #cbd5e1;
-    color: #1e293b;
-}
-
-/* Dates Outside the Current Month */
-.custom-date-picker-grid button.other-month {
-    color: #94a3b8;
-}
-
-/* Today's Date */
-.custom-date-picker-grid button.today {
-    border-color: #64748b;
-    font-weight: 700;
-}
-
-/* Selected Date */
-.custom-date-picker-grid button.selected {
-    background: #334155;
-    border-color: #334155;
-    color: #ffffff;
-    font-weight: 700;
-}
-
-/* Today Button in Date Picker */
-#customDatePickerToday {
-    background: #334155;
-    border: 1px solid #334155;
-    color: #ffffff;
-    border-radius: 8px;
-    transition: background-color 0.2s ease;
-}
-
-#customDatePickerToday:hover {
-    background: #1e293b;
-    border-color: #1e293b;
+    .custom-date-picker {
+        right: auto;
+        left: 0;
+        width: min(290px, calc(100vw - 40px));
+    }
 }
