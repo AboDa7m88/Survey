@@ -398,7 +398,7 @@ input {
 .cal-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
     padding: 0;
@@ -2043,5 +2043,121 @@ select.client-filter {
         right: auto;
         left: 0;
         width: min(290px, calc(100vw - 40px));
+    }
+}
+
+
+/* ================================
+   Date Picker: compact sizes
+================================ */
+
+.custom-date-picker .date-picker-direct input {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.custom-date-picker .date-picker-direct button {
+    height: 34px;
+    padding: 0 14px;
+}
+
+.page-head .date-picker-trigger {
+    min-width: 0;
+    min-height: 36px;
+}
+
+@media (max-width: 600px) {
+
+    /* 16px stops iOS from zooming in when the field is tapped */
+    .custom-date-picker .date-picker-direct input {
+        font-size: 16px;
+    }
+
+    /* Choose Date keeps its own width instead of stretching across the screen */
+    .page-head .date-picker-wrapper {
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+    }
+}
+
+
+@media (min-width: 601px) {
+
+    .calendar-grid:not(.one-day) .day-cell {
+        height: 122px;
+        min-height: 0;
+        overflow: hidden;
+        gap: 3px;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card {
+        flex: 0 1 auto;
+        min-height: 0;
+        margin-top: 0;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell[data-count="3"] .event-card,
+    .calendar-grid:not(.one-day) .day-cell[data-count="4"] .event-card {
+        padding: 3px 6px;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell[data-count="3"] .event-card small,
+    .calendar-grid:not(.one-day) .day-cell[data-count="4"] .event-card small {
+        display: none;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell[data-count="4"] .event-card {
+        font-size: 9px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 950px) {
+
+    .calendar-grid:not(.one-day) .day-cell {
+        height: 104px;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell[data-count="2"] .event-card small {
+        display: none;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell[data-count="3"] .event-card {
+        padding: 3px 5px;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell[data-count="4"] .event-card {
+        padding: 2px 4px;
+        font-size: 8px;
+        line-height: 1.1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .calendar-grid:not(.one-day) .day-cell {
+        display: grid;
+        grid-template-columns: repeat(2, 8px);
+        grid-auto-rows: auto;
+        justify-content: center;
+        align-content: start;
+        gap: 4px;
+        height: 62px;
+        min-height: 0;
+        padding: 5px 2px;
+        overflow: hidden;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell>span {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    .calendar-grid:not(.one-day) .day-cell .event-card {
+        width: 8px;
+        height: 8px;
+        margin: 0;
+        padding: 0;
     }
 }

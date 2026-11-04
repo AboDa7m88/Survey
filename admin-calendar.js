@@ -531,14 +531,11 @@ function renderCalendar() {
           </div>`;
       });
 
-    const cap = oneDay ? cards.length : MAX_DAY_CARDS;
+    const shown = oneDay ? cards : cards.slice(0, 4);
 
-    cell.innerHTML =
-      `<span>${day.getDate()}</span>` +
-      cards.slice(0, cap).join("") +
-      (cards.length > cap
-        ? `<div class="more-events">+${cards.length - cap} more</div>`
-        : "");
+    cell.dataset.count = Math.min(shown.length, 4);
+
+    cell.innerHTML = `<span>${day.getDate()}</span>` + shown.join("");
 
     cell.onclick = () => {
       selectedDate = dateStr;
