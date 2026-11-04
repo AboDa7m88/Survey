@@ -2161,3 +2161,51 @@ select.client-filter {
         padding: 0;
     }
 }
+
+
+@media (min-width: 951px) {
+    .cal-head {
+        padding: 12px 0;
+        margin-bottom: 8px;
+    }
+
+    .cal-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .cal-month {
+        flex: 1;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .nav-arrow {
+        width: 46px;
+        min-height: 46px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
+}
+
+.cal-controls {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+.nav-arrow {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+}
+
+.nav-arrow:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+    color: #1e293b;
+}
